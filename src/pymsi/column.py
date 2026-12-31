@@ -53,7 +53,8 @@ class Column:
         elif field_size == 4:
             self.i32()
         #                       https://github.com/mdsteele/rust-msi/blob/800e689f12949518a2e4e7c2f51fe9dce1d5ed23/src/internal/column.rs#L47-L49
-        elif field_size == 2 or field_size == 1:
+        # width 0 is stored as 2 bytes too
+        elif field_size in (0, 1, 2):
             self.i16()
         else:
             raise ValueError(f"Invalid column field size: {field_size}")
